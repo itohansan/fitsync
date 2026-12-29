@@ -14,7 +14,7 @@ export const availablePlans: Plan[] = [
     amount: 9.99,
     currency: "USD",
     interval: "week",
-    description: "Great if you want to try the service befor commiting longer",
+    description: "Great if you want to try the service before committing longer",
     features: ["Unlimited AI plans", "Cancel Anytime", "AI Insights"],
   },
   {
@@ -23,7 +23,7 @@ export const availablePlans: Plan[] = [
     currency: "USD",
     interval: "month",
     isPopular: true,
-    description: "Perfect for ongoing, month-month planning",
+    description: "Perfect for ongoing, month-to-month planning",
     features: [
       "Unlimited AI plans",
       "Cancel Anytime",
@@ -35,7 +35,7 @@ export const availablePlans: Plan[] = [
     amount: 139.99,
     currency: "USD",
     interval: "year",
-    description: "Best value for long-terem goals",
+    description: "Best value for long-term goals",
     features: ["Unlimited AI plans", "Cancel Anytime", "AI Insights"],
   },
 ];

@@ -30,12 +30,11 @@ export default function CreateProfile() {
     // fn called to create api req
     mutationFn: createProfileRequest,
     // on success or error
-    onSuccess: (data) => {
-      console.log(data);
+    onSuccess: () => {
       router.push("/subscribe");
     },
     onError: (error) => {
-      console.log(error);
+      console.error(error);
     },
   });
 

@@ -3,8 +3,6 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 export async function POST() {
-  console.log("Create-profile route hit!");
-
   try {
     const clerkUser = await currentUser();
     if (!clerkUser) {

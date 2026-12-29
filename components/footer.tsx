@@ -30,7 +30,6 @@ export default function Footer() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form Submitted", formData);
     setFormData({ name: "", email: "", message: "" });
   };
 
