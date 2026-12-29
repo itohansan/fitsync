@@ -18,8 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FITSYNC",
-  description: "AI fitness plan",
+  title: "FitSync | AI Workout Plans",
+  description:
+    "Generate a weekly workout plan with AI, based on your goals, equipment and injuries.",
 };
 
 export default function RootLayout({

@@ -6,6 +6,9 @@ const openAI = new OpenAI({
   baseURL: "https://openrouter.ai/api/v1",
 });
 
+// "openrouter/free" picks an available free model. Set OPEN_ROUTER_MODEL to use a specific one.
+const model = process.env.OPEN_ROUTER_MODEL || "openrouter/free";
+
 export async function POST(request: NextRequest) {
   try {
     const { workoutType, calories, injury, targetArea, time, equipment, days } =
@@ -16,12 +19,12 @@ export async function POST(request: NextRequest) {
 
 You are a professional fitness coach and nutrition expert. Create a personalized ${days}-day workout plan based on the following user data:
 
-- Workout Type: {{workoutType}}
-- Daily Calorie Goal: {{calories}} kcal
+- Workout Type: ${workoutType}
+- Daily Calorie Goal: ${calories} kcal
 - Injuries or Limitations: ${injury || "none "} 
-- Target Area: {{targetArea}}
-- Available Workout Time per Day: {{time}} minutes
-- Equipment Available: ${equipment ? "yes" : "no"}
+- Target Area: ${targetArea}
+- Available Workout Time per Day: ${time} minutes
+- Equipment Available: ${equipment === "yes" ? "yes" : "no"}
 
 **Instructions:**
 1. Generate a 7-day workout plan (Day 1–Day 7) tailored to the information above.
@@ -72,7 +75,7 @@ Return ONLY the JSON object, with no extra text or explanations or backticks.
 `;
 
     const response = await openAI.chat.completions.create({
-      model: "meta-llama/llama-3.2-3b-instruct:free",
+      model,
       messages: [
         {
           role: "user",
@@ -81,15 +84,21 @@ Return ONLY the JSON object, with no extra text or explanations or backticks.
       ],
 
       temperature: 0.7,
-      max_tokens: 1500,
+      max_tokens: 4000,
     });
 
-    const aiContent = response.choices[0].message.content!.trim();
+    const aiContent = response.choices[0].message.content ?? "";
+
+    // Some models add backticks or a sentence around the JSON, so keep only the object.
+    const jsonText = aiContent.slice(
+      aiContent.indexOf("{"),
+      aiContent.lastIndexOf("}") + 1
+    );
 
     let parsedWorkoutPlan: { [day: string]: DailyWorkoutPlan };
 
     try {
-      parsedWorkoutPlan = JSON.parse(aiContent);
+      parsedWorkoutPlan = JSON.parse(jsonText);
     } catch (parseError) {
       console.error("Error parsing ai respone: ", parseError);
       return NextResponse.json(

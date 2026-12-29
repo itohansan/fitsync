@@ -82,7 +82,6 @@ export default function Profile() {
   const currentPlan = availablePlans.find(
     (plan) => plan.interval === subscription?.subscription?.subscriptionTier
   );
-  console.log("current Plan", currentPlan);
 
   function handleUpdatePlan() {
     if (selectedPlan) {
